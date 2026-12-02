@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D7 Treinos - Braços Fortes & Tanquinho</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#09090b',
+                        cardbg: '#121217',
+                        neon: {
+                            green: '#10b981',
+                            blue: '#06b6d4',
+                            amber: '#f59e0b',
+                            rose: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 45%);
+            min-height: 100vh;
+        }
+        .glow-green {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+        }
+        .glow-amber {
+            box-shadow: 0 0 22px rgba(245, 158, 11, 0.35);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animação suave para os bonecos SVG */
+        @keyframes pushupMotion {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(7px); }
+        }
+        @keyframes crunchMotion {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-18deg); }
+        }
+        @keyframes squatMotion {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+        @keyframes legRaiseMotion {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-45deg); }
+        }
+        .anim-pushup { animation: pushupMotion 2s ease-in-out infinite; }
+        .anim-crunch { transform-origin: 45px 65px; animation: crunchMotion 2s ease-in-out infinite; }
+        .anim-squat { animation: squatMotion 2s ease-in-out infinite; }
+        .anim-legraise { transform-origin: 55px 68px; animation: legRaiseMotion 2.2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased pb-24 sm:pb-12">
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-zinc-950 font-display font-black text-xl shadow-lg glow-green">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 bg-clip-text text-transparent">
+                        D7 TREINOS
+                    </h1>
+                    <p class="text-xs text-zinc-400">Braços Fortes • Abdômen Definido</p>
+                </div>
+            </div>
+
+            <!-- Resumo Rápido no Topo -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Botão Manter Tela Ligada (Wake Lock) -->
+                <button onclick="toggleScreenWakeLock()" id="wakelock-btn" class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-400 transition" title="Impedir que a tela desligue sozinha">
+                    <i id="wakelock-icon" class="fa-solid fa-mobile-screen"></i>
+                    <span id="wakelock-text" class="text-[11px] sm:text-xs font-bold">Desligar Tela</span>
+                </button>
+                <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 sm:px-3 py-1.5 rounded-xl" title="Dias seguidos treinando">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="top-streak" class="font-display font-bold text-sm text-orange-400">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 px-2.5 sm:px-3 py-1.5 rounded-xl" title="Seu Nível Atual">
+                    <i class="fa-solid fa-bolt text-emerald-400"></i>
+                    <span id="top-level" class="font-display font-bold text-sm text-emerald-300">Nv.1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO PRINCIPAL (4 ABAS CLARAS) -->
+        <nav class="max-w-5xl mx-auto px-4 pb-3">
+            <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-800">
+                <button onclick="switchMainTab('treino')" id="nav-treino" class="py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition bg-emerald-500 text-zinc-950 shadow-md">
+                    <i class="fa-solid fa-play text-sm sm:text-base"></i>
+                    <span>TREINO</span>
+                </button>
+                <button onclick="switchMainTab('dieta')" id="nav-dieta" class="py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-utensils text-sm sm:text-base"></i>
+                    <span>DIETA</span>
+                </button>
+                <button onclick="switchMainTab('progresso')" id="nav-progresso" class="py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-trophy text-sm sm:text-base"></i>
+                    <span>PROGRESSO</span>
+                </button>
+                <button onclick="switchMainTab('vip')" id="nav-vip" class="py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition text-amber-400 hover:text-amber-300 border border-amber-500/30 bg-amber-500/10">
+                    <i class="fa-solid fa-crown text-sm sm:text-base"></i>
+                    <span>PLANO VIP</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 pt-5">
+
+        <!-- =========================================================
+             ABA 1: TREINO GUIADO (HOJE)
+             ========================================================= -->
+        <section id="tab-treino" class="space-y-6">
+
+            <!-- Seletor de Dias da Semana (Segunda a Domingo) -->
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                        <i class="fa-regular fa-calendar mr-1.5 text-emerald-400"></i> Escolha o dia da semana:
+                    </span>
+                    <span id="today-badge" class="text-[11px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-semibold">
+                        Treino de Hoje
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1.5 sm:gap-2" id="day-selector">
+                    <!-- Botões gerados via JS -->
+                </div>
+
+                <!-- Título e Foco do Dia Selecionado -->
+                <div class="mt-4 pt-4 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span id="workout-tag" class="text-xs font-bold uppercase tracking-wider text-cyan-400">FOCO DO DIA</span>
+                        <h2 id="workout-title" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
+                            Braços Fortes + Tanquinho
+                        </h2>
+                        <p id="workout-summary" class="text-sm text-zinc-400 mt-1">
+                            6 exercícios • Duração aprox. 8 minutos • Descanso automático de 30s
+                        </p>
+                    </div>
+
+                    <!-- BOTÃO GIGANTE INICIAR TREINO COMPLETO -->
+                    <button onclick="startGuidedWorkout()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-zinc-950 font-display font-black text-sm sm:text-base uppercase tracking-wider shadow-lg glow-green transition transform active:scale-95 flex items-center justify-center gap-3 shrink-0">
+                        <i class="fa-solid fa-play text-lg"></i>
+                        <span>INICIAR TREINO COMPLETO</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aviso rápido de como funciona -->
+            <div class="bg-cyan-950/30 border border-cyan-500/30 rounded-2xl p-4 flex items-center gap-3.5 text-sm text-cyan-200">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 text-lg">
+                    <i class="fa-solid fa-volume-high"></i>
+                </div>
+                <p>
+                    <strong>Modo Automático:</strong> Clique em <em>"Iniciar Treino Completo"</em>. O cronômetro conta o exercício, apita no final, dá <strong>30 segundos de descanso</strong> e passa sozinho para o próximo!
+                </p>
+            </div>
+
+            <!-- Lista de Exercícios do Dia -->
+            <div id="exercises-list" class="space-y-4">
+                <!-- Cards dos exercícios gerados via JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ABA 2: DIETA DO SHAPE (O DIA TODO)
+             ========================================================= -->
+        <section id="tab-dieta" class="hidden space-y-6">
+
+            <!-- Cabeçalho + Rastreador de Água -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Resumo da Dieta -->
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Nutrição Simples & Barata</span>
+                        <h2 class="text-xl font-extrabold text-white mt-1">Coma Certo para Crescer e Secar</h2>
+                        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+                            Para ganhar <strong>braços fortes</strong> você precisa de <strong>proteína</strong> (ovo, frango, carne, leite). Para aparecer o <strong>tanquinho</strong>, corte açúcar e frituras e beba bastante água!
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs">
+                        <span class="text-zinc-400">Refeições feitas hoje:</span>
+                        <span id="meals-count-badge" class="font-display font-bold text-emerald-400 text-sm">0 / 6 concluídas</span>
+                    </div>
+                </div>
+
+                <!-- Rastreador de Água (2,5L - 10 copos de 250ml) -->
+                <div class="bg-zinc-900/90 border border-cyan-500/30 rounded-2xl p-5 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-base text-white flex items-center gap-2">
+                            <i class="fa-solid fa-droplet text-cyan-400"></i> Meta de Água (Seca Barriga)
+                        </h3>
+                        <span id="water-total-text" class="font-display font-bold text-sm text-cyan-400">0.00L / 2.50L</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 mb-4">Toque nos copos conforme for bebendo hoje (cada copo = 250ml):</p>
+
+                    <div id="water-cups-grid" class="grid grid-cols-5 gap-2.5">
+                        <!-- 10 copos gerados via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dicas de Ouro: O que comer vs O que evitar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-emerald-950/25 border border-emerald-500/30 rounded-2xl p-4">
+                    <h4 class="font-bold text-emerald-400 text-sm uppercase tracking-wider mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> Priorize Todo Dia (Constrói Músculo)
+                    </h4>
+                    <ul class="text-sm text-zinc-200 space-y-1.5">
+                        <li>• <strong>Proteínas:</strong> Ovos, peito de frango, carne moída magra, peixe, leite e iogurte natural.</li>
+                        <li>• <strong>Energia Limpa:</strong> Arroz, feijão, batata-doce, aveia, banana e pão integral.</li>
+                        <li>• <strong>Fibras:</strong> Alface, tomate, brócolis, cenoura (ajudam a desinchar a barriga).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-rose-950/25 border border-rose-500/30 rounded-2xl p-4">
+                    <h4 class="font-bold text-rose-400 text-sm uppercase tracking-wider mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-xmark"></i> Evite ao Máximo (Esconde o Tanquinho)
+                    </h4>
+                    <ul class="text-sm text-zinc-200 space-y-1.5">
+                        <li>• <strong>Açúcar:</strong> Refrigerantes, sucos de caixinha, bolachas recheadas e doces.</li>
+                        <li>• <strong>Frituras:</strong> Salgadinhos, batata frita, pastel e empanados no óleo.</li>
+                        <li>• <strong>Excesso de Sal e Ultraprocessados:</strong> Miojo, salsicha e fast-food (retêm líquido).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Checklist das 6 Refeições do Dia -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-emerald-400"></i> Plano Alimentar do Dia Inteiro (Marque o que já comeu)
+                </h3>
+                <div id="meals-list" class="space-y-3">
+                    <!-- Refeições geradas via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ABA 3: MEU PROGRESSO
+             ========================================================= -->
+        <section id="tab-progresso" class="hidden space-y-6">
+
+            <!-- Cards de Estatísticas Principais -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-center">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-xl mb-2">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <div id="prog-streak" class="font-display font-black text-2xl text-white">0</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Dias Seguidos</div>
+                </div>
+
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-center">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-2">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <div id="prog-total-workouts" class="font-display font-black text-2xl text-white">0</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Treinos Feitos</div>
+                </div>
+
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-center">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-2">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div id="prog-level" class="font-display font-black text-2xl text-white">Nível 1</div>
+                    <div id="prog-rank-name" class="text-xs text-cyan-400 mt-0.5 font-semibold">Iniciante</div>
+                </div>
+
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 text-center">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-2">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div id="prog-xp" class="font-display font-black text-2xl text-white">0</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">XP Total Ganho</div>
+                </div>
+            </div>
+
+            <!-- Barra de Evolução do Nível de Força -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-sm text-white">Progresso para o Próximo Nível</span>
+                    <span id="prog-xp-bar-text" class="font-display text-xs text-emerald-400 font-bold">0 / 200 XP</span>
+                </div>
+                <div class="w-full h-4 bg-zinc-950 rounded-full p-0.5 border border-zinc-800">
+                    <div id="prog-xp-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Calendário Semanal de Treinos Concluídos -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                <h3 class="font-bold text-base text-white mb-1">Frequência desta Semana</h3>
+                <p class="text-xs text-zinc-400 mb-4">Complete os treinos diários para acender todos os dias da semana:</p>
+
+                <div id="weekly-calendar" class="grid grid-cols-7 gap-2">
+                    <!-- Dias da semana gerados via JS -->
+                </div>
+            </div>
+
+            <!-- Histórico de Treinos -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-base text-white">Histórico de Treinos Concluídos</h3>
+                    <button onclick="askResetData()" class="text-xs text-zinc-500 hover:text-rose-400 transition">Zerar Dados</button>
+                </div>
+                <div id="reset-confirm-area"></div>
+                <div id="workout-history-list" class="space-y-2 max-h-60 overflow-y-auto">
+                    <!-- Lista via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             ABA 4: PLANO VIP (EM BREVE)
+             ========================================================= -->
+        <section id="tab-vip" class="hidden space-y-6">
+            <!-- Banner Hero VIP -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-zinc-900 via-amber-950/30 to-zinc-900 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl glow-amber">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-2 max-w-xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold text-xs uppercase tracking-widest">
+                            <i class="fa-solid fa-crown"></i> D7 TREINOS VIP • EM BREVE
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
+                            Eleve Seu Shape ao <span class="text-amber-400">Nível Máximo</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                            Estamos preparando uma área exclusiva dentro do <strong>D7 Treinos</strong> com recursos avançados para acelerar seus ganhos de braço e definição abdominal.
+                        </p>
+                    </div>
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-zinc-950 text-4xl sm:text-5xl shadow-xl shrink-0 self-start sm:self-center">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                </div>
+
+                <!-- Botão Interativo Lista de Espera -->
+                <div class="mt-6 pt-5 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="text-xs sm:text-sm text-amber-200/90">
+                        <i class="fa-solid fa-lock mr-1.5 text-amber-400"></i>
+                        <span id="vip-waitlist-status">Garanta acesso antecipado assim que o Plano VIP for liberado!</span>
+                    </div>
+                    <button id="vip-waitlist-btn" onclick="toggleVipWaitlist()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>AVISAR QUANDO LANÇAR</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grade de Benefícios Exclusivos (Em Breve) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-zinc-900/95 border border-amber-500/25 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base text-white">Treinos Avançados Personalizados</h3>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zinc-800 text-amber-400">Em Breve</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Rotinas intensas focadas em hipertrofia de bíceps, tríceps, ombros e definição extrema do tanquinho.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/95 border border-amber-500/25 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base text-white">Acompanhamento de Evolução</h3>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zinc-800 text-amber-400">Em Breve</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Gráficos detalhados de peso, medidas de braço e cintura, além de comparativo de evolução semanal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/95 border border-amber-500/25 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base text-white">Desafios Mensais Exclusivos</h3>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zinc-800 text-amber-400">Em Breve</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Missões especiais de 30 dias (Desafio 100 Flexões e Desafio Tanquinho de Aço) com medalhas exclusivas.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/95 border border-amber-500/25 rounded-2xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base text-white">Planos Alimentares Exclusivos</h3>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-zinc-800 text-amber-400">Em Breve</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                            Cardápios calculados para ganhar massa muscular limpa ou secar gordura abdominal mais rápido.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEÇÃO DE AVALIAÇÕES (1 A 5 ESTRELAS) E COMENTÁRIOS
+             ========================================================= -->
+        <section class="mt-8 bg-zinc-900/90 border border-zinc-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Comunidade D7 Treinos</span>
+                    <h2 class="text-xl font-extrabold text-white mt-0.5 flex items-center gap-2">
+                        <span>Avaliações e Comentários</span>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 px-3.5 py-2 rounded-2xl self-start sm:self-auto">
+                    <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+                    <span id="reviews-avg-score" class="font-display font-black text-lg text-white">0.0</span>
+                    <span id="reviews-total-count" class="text-xs text-zinc-400">(0 avaliações)</span>
+                </div>
+            </div>
+
+            <!-- Formulário para Deixar Avaliação -->
+            <form onsubmit="submitUserReview(event)" class="mt-5 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="w-full sm:w-1/2">
+                        <label for="review-author" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Seu Nome</label>
+                        <input type="text" id="review-author" required maxlength="35" placeholder="Digite seu nome" class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Sua Nota (1 a 5 Estrelas)</span>
+                        <div class="flex items-center gap-1.5" id="star-rating-picker">
+                            <button type="button" onclick="setReviewStars(1)" class="star-btn text-2xl text-amber-400 transition transform hover:scale-110" data-star="1"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(2)" class="star-btn text-2xl text-amber-400 transition transform hover:scale-110" data-star="2"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(3)" class="star-btn text-2xl text-amber-400 transition transform hover:scale-110" data-star="3"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(4)" class="star-btn text-2xl text-amber-400 transition transform hover:scale-110" data-star="4"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewStars(5)" class="star-btn text-2xl text-amber-400 transition transform hover:scale-110" data-star="5"><i class="fa-solid fa-star"></i></button>
+                            <span id="selected-stars-label" class="ml-2 text-xs font-bold text-amber-300">5 estrelas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="review-comment" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Seu Comentário</label>
+                    <textarea id="review-comment" required rows="2" maxlength="250" placeholder="Deixe sua opinião sobre o D7 Treinos..." class="w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-black text-xs uppercase tracking-wider transition shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ENVIAR AVALIAÇÃO</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Lista de Comentários Publicados -->
+            <div id="reviews-list" class="mt-5 space-y-3">
+                <!-- Comentários renderizados via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         PLAYER DE TREINO AUTOMÁTICO EM TELA CHEIA (OVERLAY)
+         ===================================================================== -->
+    <div id="workout-player" class="fixed inset-0 z-50 bg-zinc-950 hidden flex-col justify-between overflow-y-auto">
+
+        <!-- Topo do Player -->
+        <div class="bg-zinc-900/90 border-b border-zinc-800 px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span id="player-step-badge" class="bg-emerald-500 text-zinc-950 font-display font-black text-xs px-3 py-1 rounded-full">
+                    EXERCÍCIO 1 / 5
+                </span>
+                <span id="player-workout-name" class="text-xs sm:text-sm font-bold text-zinc-300 truncate max-w-[180px] sm:max-w-xs">
+                    Braços Fortes + Tanquinho
+                </span>
+            </div>
+            <button onclick="confirmExitPlayer()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-rose-600 text-zinc-300 hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-xmark"></i> Sair
+            </button>
+        </div>
+
+        <!-- Barra de progresso geral do treino -->
+        <div class="w-full h-1.5 bg-zinc-900">
+            <div id="player-overall-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 15%"></div>
+        </div>
+
+        <!-- Corpo Central do Player -->
+        <div id="player-body" class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 flex flex-col items-center justify-center text-center">
+
+            <!-- Status Badge (EXERCÍCIO ATIVO ou DESCANSO 30s) -->
+            <div id="player-mode-banner" class="mb-3 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-display font-bold text-xs sm:text-sm uppercase tracking-widest">
+                <i class="fa-solid fa-fire mr-1.5"></i> HORA DE TREINAR!
+            </div>
+
+            <!-- Nome do Exercício Atual (ou Próximo Exercício durante descanso) -->
+            <h2 id="player-ex-title" class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                Flexão de Braço
+            </h2>
+            <p id="player-ex-subtitle" class="text-sm sm:text-base text-cyan-400 font-semibold mt-1">
+                Faça o máximo de repetições com boa postura
+            </p>
+
+            <!-- Ilustração SVG Animada do Exercício -->
+            <div id="player-illustration-box" class="my-5 w-44 h-36 sm:w-52 sm:h-40 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center p-3 shadow-inner">
+                <!-- SVG injetado via JS -->
+            </div>
+
+            <!-- CRONÔMETRO GIGANTE -->
+            <div id="player-timer-box" class="w-full max-w-xs bg-zinc-900 border-2 border-emerald-500 rounded-3xl py-4 px-6 shadow-2xl glow-green transition-colors duration-300">
+                <div class="text-[11px] uppercase tracking-widest text-zinc-400 font-bold mb-1" id="player-timer-label">TEMPO RESTANTE</div>
+                <div id="player-timer-display" class="font-display font-black text-6xl sm:text-7xl text-white tracking-wider">
+                    00:40
+                </div>
+            </div>
+
+            <!-- Instrução curta de Como Fazer -->
+            <div id="player-howto-box" class="mt-5 bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-left w-full">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
+                    <i class="fa-solid fa-circle-info mr-1"></i> Como fazer corretamente:
+                </div>
+                <p id="player-howto-text" class="text-sm text-zinc-200 leading-relaxed">
+                    Mantenha o corpo reto, mãos na largura dos ombros e desça o peito até perto do chão.
+                </p>
+            </div>
+        </div>
+
+        <!-- Controles Inferiores do Player -->
+        <div class="bg-zinc-900/95 border-t border-zinc-800 px-4 py-4">
+            <div class="max-w-xl mx-auto flex items-center justify-center gap-3">
+                <!-- Botão +15s (adiciona tempo extra no cronômetro) -->
+                <button id="player-add-time-btn" onclick="addExtraTime(15)" class="py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-cyan-400 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> 15s
+                </button>
+
+                <!-- Botão Pausar / Continuar -->
+                <button id="player-pause-btn" onclick="togglePlayerPause()" class="flex-1 py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-black text-sm sm:text-base uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-pause"></i> PAUSAR
+                </button>
+
+                <!-- Botão Pular Etapa -->
+                <button onclick="skipPlayerStep()" class="py-3.5 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <span>Pular</span> <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PARABÉNS AO FINALIZAR O TREINO DO DIA -->
+    <div id="finish-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border-2 border-emerald-500 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl glow-green">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-4xl mb-4 animate-bounce">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="font-display font-black text-2xl text-white">TREINO CONCLUÍDO!</h3>
+            <p id="finish-modal-msg" class="text-sm text-zinc-300 mt-2">
+                Excelente trabalho! Você completou o treino de hoje e ganhou <strong>+100 XP</strong>!
+            </p>
+            <div class="mt-4 bg-zinc-950 border border-zinc-800 rounded-2xl p-3.5 flex justify-around text-center">
+                <div>
+                    <span class="text-xs text-zinc-400 block">Sequência</span>
+                    <span id="finish-streak" class="font-display font-bold text-lg text-orange-400">1 dia</span>
+                </div>
+                <div class="border-l border-zinc-800"></div>
+                <div>
+                    <span class="text-xs text-zinc-400 block">XP Ganho</span>
+                    <span id="finish-xp-gained" class="font-display font-bold text-lg text-emerald-400">+100 XP</span>
+                </div>
+            </div>
+            <button onclick="closeFinishModal()" class="mt-6 w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-display font-black text-sm uppercase tracking-wider transition">
+                CONTINUAR
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICAÇÃO -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <script>
+        // =========================================================================
+        // 1. ÁUDIO SINTETIZADO (WEB AUDIO API) PARA BEEP DE EXERCÍCIO E DESCANSO
+        // =========================================================================
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playBeep(type) {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'tick') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'rest') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(780, now);
+                    osc.frequency.setValueAtTime(520, now + 0.16);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'start') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(580, now);
+                    osc.frequency.setValueAtTime(880, now + 0.15);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                } else if (type === 'finish') {
+                    osc.type = 'triangle';
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    notes.forEach((n, i) => osc.frequency.setValueAtTime(n, now + i * 0.12));
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                    osc.start(now);
+                    osc.stop(now + 0.7);
+                }
+            } catch (e) {
+                // Silencia erro caso navegador restrinja áudio
+            }
+        }
+
+        // =========================================================================
+        // 2. ILUSTRAÇÕES SVG ANIMADAS PARA ENSINAR COMO FAZER CADA EXERCÍCIO
+        // =========================================================================
+        function getExerciseSVG(svgType) {
+            const svgs = {
+                pushup: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <g class="anim-pushup">
+                            <line x1="108" y1="62" x2="112" y2="90" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+                            <line x1="32" y1="86" x2="112" y2="56" stroke="#f4f4f5" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="124" cy="48" r="9" fill="#06b6d4"/>
+                        </g>
+                    </svg>`,
+                plank: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <polyline points="105,65 105,89 124,89" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="28" y1="87" x2="110" y2="62" stroke="#f4f4f5" stroke-width="8" stroke-linecap="round"/>
+                        <circle cx="122" cy="56" r="9" fill="#06b6d4"/>
+                        <path d="M68 65 L72 58 M76 63 L80 56" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>`,
+                crunch: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <polyline points="75,86 105,58 130,88" fill="none" stroke="#f4f4f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g class="anim-crunch">
+                            <line x1="75" y1="86" x2="38" y2="75" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="27" cy="70" r="9" fill="#06b6d4"/>
+                        </g>
+                    </svg>`,
+                legraise: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="30" y1="86" x2="80" y2="86" stroke="#f4f4f5" stroke-width="8" stroke-linecap="round"/>
+                        <circle cx="20" cy="83" r="8" fill="#06b6d4"/>
+                        <g class="anim-legraise">
+                            <line x1="80" y1="86" x2="132" y2="78" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                dips: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="22" y="58" width="28" height="34" rx="4" fill="#27272a" stroke="#52525b" stroke-width="2"/>
+                        <g class="anim-pushup">
+                            <polyline points="42,58 55,74 75,74 115,89" fill="none" stroke="#f4f4f5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="58" cy="44" r="8" fill="#06b6d4"/>
+                        </g>
+                    </svg>`,
+                squat: `
+                    <svg viewBox="0 0 160 110" class="w-full h-full">
+                        <line x1="15" y1="92" x2="145" y2="92" stroke="#3f3f46" stroke-width="3" stroke-linecap="round"/>
+                        <g class="anim-squat">
+                            <polyline points="75,89 72,64 82,42" fill="none" stroke="#f4f4f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="80" y1="46" x2="108" y2="46" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="83" cy="28" r="9" fill="#06b6d4"/>
+                        </g>
+                    </svg>`
+            };
+            return svgs[svgType] || svgs.pushup;
+        }
+
+        // =========================================================================
+        // 3. CRONOGRAMA COMPLETO DE SEGUNDA A DOMINGO (BRAÇOS + TANQUINHO)
+        // =========================================================================
+        const WEEKLY_WORKOUTS = [
+            {
+                dayIndex: 1, short: 'SEG', name: 'Segunda-feira',
+                tag: 'BRAÇOS & PEITO + ABDÔMEN',
+                title: 'Força de Braços + Tanquinho Superior',
+                exercises: [
+                    {
+                        name: 'Polichinelos de Aquecimento',
+                        duration: 30,
+                        repsHint: '30 segundos em ritmo firme',
+                        svg: 'squat',
+                        steps: [
+                            'Fique em pé com os pés juntos e braços ao lado do corpo.',
+                            'Salte abrindo as pernas e levantando os braços acima da cabeça ao mesmo tempo.',
+                            'Respire fundo e mantenha o ritmo constante para aquecer os músculos.'
+                        ]
+                    },
+                    {
+                        name: 'Flexão de Braço Tradicional',
+                        duration: 40,
+                        repsHint: '40 segundos (Faça no seu ritmo)',
+                        svg: 'pushup',
+                        steps: [
+                            'Apoie as mãos no chão um pouco mais abertas que a largura dos ombros.',
+                            'Deixe o corpo reto como uma prancha (não deixe o quadril cair!).',
+                            'Desça o peito até quase encostar no chão e empurre de volta soltando o ar. (Se cansar, apoie os joelhos).'
+                        ]
+                    },
+                    {
+                        name: 'Abdominal Supra (Tanquinho)',
+                        duration: 40,
+                        repsHint: '40 segundos contraindo bem',
+                        svg: 'crunch',
+                        steps: [
+                            'Deite de barriga para cima, joelhos dobrados e pés apoiados no chão.',
+                            'Coloque as mãos atrás das orelhas (sem puxar o pescoço!).',
+                            'Suba os ombros tirando as escápulas do chão, soltando o ar e apertando o abdômen.'
+                        ]
+                    },
+                    {
+                        name: 'Mergulho no Banco / Cadeira (Tríceps)',
+                        duration: 40,
+                        repsHint: '40 segundos para engrossar o braço',
+                        svg: 'dips',
+                        steps: [
+                            'Apoie as mãos na borda de uma cadeira firme ou sofá atrás de você.',
+                            'Estique as pernas à frente e desça o corpo dobrando os cotovelos até 90 graus.',
+                            'Empurre para cima usando a força da parte de trás do braço (tríceps).'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica',
+                        duration: 35,
+                        repsHint: '35 segundos parado sem tremer',
+                        svg: 'plank',
+                        steps: [
+                            'Apoie os antebraços e as pontas dos pés no chão.',
+                            'Mantenha as costas totalmente retas e contraia forte a barriga e os glúteos.',
+                            'Olhe para o chão e respire devagar até o cronômetro apitar.'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 2, short: 'TER', name: 'Terça-feira',
+                tag: 'ABDÔMEN INFERIOR + PERNAS',
+                title: 'Queima Gordura + Tanquinho Inferior',
+                exercises: [
+                    {
+                        name: 'Agachamento Livre',
+                        duration: 40,
+                        repsHint: '40 segundos de agachamento',
+                        svg: 'squat',
+                        steps: [
+                            'Afaste os pés na largura dos ombros e estique os braços à frente para equilibrar.',
+                            'Empurre o quadril para trás e dobre os joelhos como se fosse sentar numa cadeira.',
+                            'Mantenha as costas retas e suba empurrando o chão com os calcanhares.'
+                        ]
+                    },
+                    {
+                        name: 'Elevação de Pernas Deitado',
+                        duration: 40,
+                        repsHint: '40 segundos (Foco parte baixa da barriga)',
+                        svg: 'legraise',
+                        steps: [
+                            'Deite de costas com as mãos apoiadas embaixo do quadril para proteger a lombar.',
+                            'Mantenha as pernas esticadas e suba até formar 90 graus com o tronco.',
+                            'Desça devagar sem deixar os calcanhares encostarem no chão.'
+                        ]
+                    },
+                    {
+                        name: 'Escalador (Mountain Climber)',
+                        duration: 35,
+                        repsHint: '35 segundos acelerado',
+                        svg: 'plank',
+                        steps: [
+                            'Fique na posição inicial de flexão de braço, com braços esticados.',
+                            'Puxe um joelho de cada vez em direção ao peito como se estivesse correndo parado.',
+                            'Mantenha o abdômen travado e não levante muito o quadril.'
+                        ]
+                    },
+                    {
+                        name: 'Abdominal Bicicleta',
+                        duration: 40,
+                        repsHint: '40 segundos alternando lados',
+                        svg: 'crunch',
+                        steps: [
+                            'Deitado de costas, tire os ombros e os pés do chão.',
+                            'Leve o cotovelo direito em direção ao joelho esquerdo enquanto estica a perna direita.',
+                            'Alterne os lados de forma controlada para definir as laterais do abdômen.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica',
+                        duration: 40,
+                        repsHint: '40 segundos de resistência',
+                        svg: 'plank',
+                        steps: [
+                            'Apoie os antebraços no chão alinhados abaixo dos ombros.',
+                            'Contraia o abdômen como se fosse levar um soco na barriga.',
+                            'Segure firme até o apito final!'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 3, short: 'QUA', name: 'Quarta-feira',
+                tag: 'FOCO TOTAL BRAÇOS & OMBROS',
+                title: 'Braços de Aço (Bíceps, Tríceps & Ombro)',
+                exercises: [
+                    {
+                        name: 'Flexão Diamante (Foco Tríceps)',
+                        duration: 35,
+                        repsHint: '35 segundos (Pode fazer com joelhos apoiados)',
+                        svg: 'pushup',
+                        steps: [
+                            'Na posição de flexão, junte as mãos abaixo do peito formando um triângulo com polegares e indicadores.',
+                            'Desça o peito em direção às mãos mantendo os cotovelos próximos ao corpo.',
+                            'Empurre com força para trabalhar intensamente o tríceps.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Toca Ombro',
+                        duration: 40,
+                        repsHint: '40 segundos equilibrando',
+                        svg: 'plank',
+                        steps: [
+                            'Fique na posição de flexão com braços esticados e pés um pouco afastados.',
+                            'Tire a mão direita do chão e toque o ombro esquerdo sem deixar o quadril balançar.',
+                            'Volte a mão ao chão e repita com o outro lado.'
+                        ]
+                    },
+                    {
+                        name: 'Mergulho no Banco / Cadeira',
+                        duration: 45,
+                        repsHint: '45 segundos intensos',
+                        svg: 'dips',
+                        steps: [
+                            'Mãos firmes na cadeira atrás das costas, dedos apontando para frente.',
+                            'Desça o corpo rente à cadeira até os braços formarem 90 graus.',
+                            'Suba estendendo bem os braços no topo.'
+                        ]
+                    },
+                    {
+                        name: 'Abdominal Supra Curtinho',
+                        duration: 40,
+                        repsHint: '40 segundos queimando o abdômen',
+                        svg: 'crunch',
+                        steps: [
+                            'Deite com joelhos dobrados e braços esticados apontando para os joelhos.',
+                            'Suba o tronco deslizando as mãos até os joelhos e segure 1 segundo no alto.',
+                            'Solte o ar toda vez que subir.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Alta Isométrica',
+                        duration: 40,
+                        repsHint: '40 segundos com braços esticados',
+                        svg: 'plank',
+                        steps: [
+                            'Segure na posição de cima da flexão com os braços totalmente esticados.',
+                            'Empurre o chão com as mãos e trave o abdômen e as pernas.',
+                            'Mantenha a respiração calma e constante.'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 4, short: 'QUI', name: 'Quinta-feira',
+                tag: 'CORPO TODO + CARDIO SECA BARRIGA',
+                title: 'Explosão Metabólica + Core',
+                exercises: [
+                    {
+                        name: 'Polichinelos Rápidos',
+                        duration: 40,
+                        repsHint: '40 segundos acelerando o coração',
+                        svg: 'squat',
+                        steps: [
+                            'Salte abrindo pernas e braços com energia.',
+                            'Mantenha a ponta dos pés leve no chão para proteger os joelhos.',
+                            'Ótimo para queimar gordura por cima do abdômen.'
+                        ]
+                    },
+                    {
+                        name: 'Agachamento com Pausa',
+                        duration: 40,
+                        repsHint: '40 segundos (Segure 2s embaixo)',
+                        svg: 'squat',
+                        steps: [
+                            'Desça no agachamento até as coxas ficarem paralelas ao chão.',
+                            'Segure 2 segundos parado lá embaixo antes de subir.',
+                            'Mantenha o peito aberto e olhar para frente.'
+                        ]
+                    },
+                    {
+                        name: 'Flexão de Braço Inclinada ou Reta',
+                        duration: 40,
+                        repsHint: '40 segundos de força',
+                        svg: 'pushup',
+                        steps: [
+                            'Mãos na largura dos ombros, abdômen bem contraído.',
+                            'Desça controlado em 2 segundos e suba rápido.',
+                            'Se ficar muito pesado, apoie as mãos em um sofá ou banco.'
+                        ]
+                    },
+                    {
+                        name: 'Elevação de Pernas Alternadas',
+                        duration: 40,
+                        repsHint: '40 segundos estilo tesoura',
+                        svg: 'legraise',
+                        steps: [
+                            'Deitado de costas, mãos embaixo do quadril e pernas esticadas.',
+                            'Suba uma perna enquanto a outra desce, sem encostar os pés no chão.',
+                            'Mantenha a lombar bem colada no chão.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica',
+                        duration: 45,
+                        repsHint: '45 segundos de foco mental',
+                        svg: 'plank',
+                        steps: [
+                            'Antebraços no chão, corpo alinhado da cabeça aos calcanhares.',
+                            'Contraia abdômen, coxas e glúteos ao mesmo tempo.'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 5, short: 'SEX', name: 'Sexta-feira',
+                tag: 'SUPER PUMP BRAÇOS & TANQUINHO',
+                title: 'Desafio Sexta: Braços & Abdômen',
+                exercises: [
+                    {
+                        name: 'Flexão de Braço Lenta',
+                        duration: 40,
+                        repsHint: '40 segundos (Desça bem devagar)',
+                        svg: 'pushup',
+                        steps: [
+                            'Conte 3 segundos para descer o peito até o chão.',
+                            'Empurre rápido para cima soltando o ar.',
+                            'Esse tempo sob tensão faz o músculo do braço e peito crescer mais rápido.'
+                        ]
+                    },
+                    {
+                        name: 'Abdominal Canivete (ou Remador)',
+                        duration: 40,
+                        repsHint: '40 segundos abraçando os joelhos',
+                        svg: 'crunch',
+                        steps: [
+                            'Deite esticado com braços acima da cabeça e pernas retas.',
+                            'Suba o tronco e dobre os joelhos ao mesmo tempo abraçando as pernas no meio.',
+                            'Estique novamente sem deixar os pés baterem forte no chão.'
+                        ]
+                    },
+                    {
+                        name: 'Mergulho no Banco / Cadeira',
+                        duration: 45,
+                        repsHint: '45 segundos máximo de reps',
+                        svg: 'dips',
+                        steps: [
+                            'Mãos na cadeira, costas próximas ao assento.',
+                            'Flexione os cotovelos para trás e empurre até esticar os braços.',
+                            'Sinta o tríceps trabalhar forte.'
+                        ]
+                    },
+                    {
+                        name: 'Escalador Cruzado',
+                        duration: 40,
+                        repsHint: '40 segundos (Joelho no cotovelo oposto)',
+                        svg: 'plank',
+                        steps: [
+                            'Na posição de prancha alta, leve o joelho direito em direção ao cotovelo esquerdo.',
+                            'Alterne os lados para desenhar os músculos oblíquos do tanquinho.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica Final',
+                        duration: 45,
+                        repsHint: '45 segundos para fechar com chave de ouro',
+                        svg: 'plank',
+                        steps: [
+                            'Segure firme nos antebraços até o final do cronômetro!',
+                            'Não deixe o quadril subir nem cair.'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 6, short: 'SÁB', name: 'Sábado',
+                tag: 'TREINO COMPLETO DE SÁBADO',
+                title: 'Resistência Total & Definição',
+                exercises: [
+                    {
+                        name: 'Polichinelos + Agachamento',
+                        duration: 40,
+                        repsHint: '40 segundos dinâmicos',
+                        svg: 'squat',
+                        steps: [
+                            'Faça 2 polichinelos seguidos de 1 agachamento completo.',
+                            'Repita essa sequência sem parar até o apito.'
+                        ]
+                    },
+                    {
+                        name: 'Flexão de Braço Aberta (Foco Peito)',
+                        duration: 40,
+                        repsHint: '40 segundos',
+                        svg: 'pushup',
+                        steps: [
+                            'Coloque as mãos um palmo mais abertas que os ombros.',
+                            'Desça controlando o movimento e empurre com força.'
+                        ]
+                    },
+                    {
+                        name: 'Abdominal Supra + Elevação de Pernas',
+                        duration: 40,
+                        repsHint: '40 segundos',
+                        svg: 'legraise',
+                        steps: [
+                            'Faça 1 abdominal supra tradicional e logo em seguida 1 elevação de pernas.',
+                            'Trabalha a parte de cima e de baixo do abdômen juntas!'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica',
+                        duration: 50,
+                        repsHint: '50 segundos de desafio',
+                        svg: 'plank',
+                        steps: [
+                            'Antebraços apoiados, respiração controlada e abdômen travado.'
+                        ]
+                    }
+                ]
+            },
+            {
+                dayIndex: 0, short: 'DOM', name: 'Domingo',
+                tag: 'TREINO LEVE DE CORE & MOBILIDADE',
+                title: 'Domingo Ativo: Tanquinho & Postura',
+                exercises: [
+                    {
+                        name: 'Abdominal Supra Controlado',
+                        duration: 35,
+                        repsHint: '35 segundos focando na contração',
+                        svg: 'crunch',
+                        steps: [
+                            'Movimento lento e bem feito, soltando todo o ar no topo.',
+                            'Ideal para ativar o abdômen sem cansar demais no domingo.'
+                        ]
+                    },
+                    {
+                        name: 'Elevação de Pernas Suave',
+                        duration: 35,
+                        repsHint: '35 segundos',
+                        svg: 'legraise',
+                        steps: [
+                            'Mãos sob o quadril, suba e desça as pernas sem pressa.',
+                            'Mantenha o abdômen firme durante todo o movimento.'
+                        ]
+                    },
+                    {
+                        name: 'Prancha Isométrica Leve',
+                        duration: 40,
+                        repsHint: '40 segundos para fortalecer o core',
+                        svg: 'plank',
+                        steps: [
+                            'Apoie os antebraços, alinhe a coluna e respire fundo.',
+                            'Excelente para melhorar a postura e deixar a barriga reta.'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. PLANO ALIMENTAR COMPLETO (DIETA DO SHAPE)
+        // =========================================================================
+        const DAILY_MEALS = [
+            {
+                id: 'meal_1',
+                time: '07:00 - 08:30',
+                title: 'Café da Manhã (Energia + Proteína)',
+                goal: 'Acordar o metabolismo e alimentar os músculos logo cedo',
+                options: [
+                    '3 ovos mexidos ou cozidos + 2 fatias de pão integral (ou 1 pão francês sem miolo)',
+                    '1 banana amassada com 2 colheres de aveia + 1 copo de leite ou iogurte natural'
+                ]
+            },
+            {
+                id: 'meal_2',
+                time: '10:00 - 10:30',
+                title: 'Lanche da Manhã',
+                goal: 'Evitar fome exagerada no almoço',
+                options: [
+                    '1 fruta (maçã, banana ou mamão) + 1 punhado pequeno de amendoim ou castanhas',
+                    'Ou 1 iogurte natural com 1 colher de aveia'
+                ]
+            },
+            {
+                id: 'meal_3',
+                time: '12:00 - 13:30',
+                title: 'Almoço (O Prato Perfeito para Crescer)',
+                goal: 'Construção muscular para braços fortes sem acumular gordura',
+                options: [
+                    'Proteína (metade da largura do prato): 1 a 2 filés de peito de frango grelhado, carne moída magra ou peixe',
+                    'Carboidrato limpo: 4 a 5 colheres de arroz + 1 concha de feijão (ou batata-doce)',
+                    'Salada à vontade: Alface, tomate, pepino, cenoura ou brócolis com pouco azeite'
+                ]
+            },
+            {
+                id: 'meal_4',
+                time: '16:00 - 17:00',
+                title: 'Lanche da Tarde / Pré-Treino',
+                goal: 'Dar força máxima na hora das flexões e abdominais',
+                options: [
+                    '1 banana com aveia e um fio de mel (energia rápida)',
+                    'Ou 2 ovos mexidos com 1 tapioca / 2 fatias de pão integral + 1 xícara de café sem açúcar'
+                ]
+            },
+            {
+                id: 'meal_5',
+                time: '19:30 - 21:00',
+                title: 'Jantar / Pós-Treino (Recuperação Muscular)',
+                goal: 'Reconstruir as fibras musculares enquanto você descansa',
+                options: [
+                    'Frango desfiado, omelete de 3 ovos ou carne moída + legumes refogados e um pouco de arroz ou batata',
+                    'Evite comer frituras ou massas pesadas à noite para o abdômen continuar definindo'
+                ]
+            },
+            {
+                id: 'meal_6',
+                time: '22:00 (Opcional)',
+                title: 'Ceia Leve (Se sentir fome antes de dormir)',
+                goal: 'Manter a proteína ativa durante o sono sem pesar no estômago',
+                options: [
+                    '1 copo de leite desnatado/integral ou 1 pote de iogurte natural',
+                    'Ou 2 ovos cozidos'
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 5. GERENCIAMENTO DE ESTADO E LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'd7_treinos_pro_v1';
+
+        function getTodayStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        const DEFAULT_STATE = {
+            xp: 0,
+            streak: 0,
+            lastWorkoutDate: null,
+            completedDates: [],
+            history: [],
+            vipWaitlist: false,
+            keepScreenAwake: false,
+            reviews: [],
+            dailyTracker: {
+                date: getTodayStr(),
+                mealsChecked: [],
+                waterCups: 0
+            }
+        };
+
+        let appState = loadAppState();
+        let selectedDayIndex = new Date().getDay();
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const merged = { ...DEFAULT_STATE, ...parsed };
+                    if (!Array.isArray(merged.reviews)) {
+                        merged.reviews = [];
+                    }
+                    if (!merged.dailyTracker || merged.dailyTracker.date !== getTodayStr()) {
+                        merged.dailyTracker = {
+                            date: getTodayStr(),
+                            mealsChecked: [],
+                            waterCups: 0
+                        };
+                    }
+                    return merged;
+                }
+            } catch (e) {
+                console.error('Erro ao ler dados:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Erro ao salvar dados:', e);
+            }
+        }
+
+        // =========================================================================
+        // 6. NAVEGAÇÃO ENTRE AS 4 ABAS PRINCIPAIS
+        // =========================================================================
+        function switchMainTab(tabName) {
+            const tabs = ['treino', 'dieta', 'progresso', 'vip'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    if (t === 'vip') {
+                        btn.className = 'py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition bg-amber-400 text-zinc-950 shadow-md';
+                    } else {
+                        btn.className = 'py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition bg-emerald-500 text-zinc-950 shadow-md';
+                    }
+                } else {
+                    section.classList.add('hidden');
+                    if (t === 'vip') {
+                        btn.className = 'py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition text-amber-400 hover:text-amber-300 border border-amber-500/30 bg-amber-500/10';
+                    } else {
+                        btn.className = 'py-2.5 sm:py-3 px-1.5 sm:px-2 rounded-xl font-bold text-[11px] sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 transition text-zinc-400 hover:text-white';
+                    }
+                }
+            });
+
+            if (tabName === 'progresso') renderProgressTab();
+            if (tabName === 'dieta') renderDietTab();
+            if (tabName === 'vip') renderVipTab();
+        }
+
+        // =========================================================================
+        // 7. RENDERIZAÇÃO DA ABA 1: TREINO GUIADO (HOJE)
+        // =========================================================================
+        function getWorkoutByDayIndex(dayIdx) {
+            return WEEKLY_WORKOUTS.find(w => w.dayIndex === dayIdx) || WEEKLY_WORKOUTS[0];
+        }
+
+        function renderDaySelector() {
+            const container = document.getElementById('day-selector');
+            const realToday = new Date().getDay();
+            const orderedDays = [1, 2, 3, 4, 5, 6, 0];
+
+            container.innerHTML = orderedDays.map(dayIdx => {
+                const w = getWorkoutByDayIndex(dayIdx);
+                const isSelected = dayIdx === selectedDayIndex;
+                const isToday = dayIdx === realToday;
+
+                return `
+                <button onclick="selectWorkoutDay(${dayIdx})"
+                    class="py-2.5 px-1 rounded-xl border text-center transition flex flex-col items-center justify-center
+                    ${isSelected
+                        ? 'bg-emerald-500 border-emerald-400 text-zinc-950 font-black shadow-md'
+                        : 'bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-600 font-semibold'}">
+                    <span class="text-xs sm:text-sm">${w.short}</span>
+                    ${isToday ? `<span class="w-1.5 h-1.5 rounded-full mt-1 ${isSelected ? 'bg-zinc-950' : 'bg-emerald-400'}"></span>` : '<span class="h-1.5 mt-1"></span>'}
+                </button>
+                `;
+            }).join('');
+        }
+
+        function selectWorkoutDay(dayIdx) {
+            selectedDayIndex = dayIdx;
+            renderDaySelector();
+            renderWorkoutExercises();
+        }
+
+        function renderWorkoutExercises() {
+            const workout = getWorkoutByDayIndex(selectedDayIndex);
+            const realToday = new Date().getDay();
+
+            document.getElementById('today-badge').textContent = selectedDayIndex === realToday ? 'Treino de Hoje' : workout.name;
+            document.getElementById('workout-tag').textContent = workout.tag;
+            document.getElementById('workout-title').textContent = workout.title;
+
+            const totalSeconds = workout.exercises.reduce((acc, ex) => acc + ex.duration, 0) + (workout.exercises.length - 1) * 30;
+            const mins = Math.ceil(totalSeconds / 60);
+            document.getElementById('workout-summary').textContent = `${workout.exercises.length} exercícios • Aprox. ${mins} min • Descanso de 30s automático`;
+
+            const listEl = document.getElementById('exercises-list');
+            listEl.innerHTML = workout.exercises.map((ex, idx) => `
+                <div class="bg-zinc-900/95 border border-zinc-800 rounded-2xl overflow-hidden shadow-lg">
+                    <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-950 border border-zinc-800 text-emerald-400 font-display font-black text-base flex items-center justify-center shrink-0">
+                                ${idx + 1}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base sm:text-lg text-white">${ex.name}</h3>
+                                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs">
+                                    <span class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2.5 py-0.5 rounded-lg font-bold">
+                                        <i class="fa-solid fa-stopwatch mr-1"></i> ${ex.duration} segundos
+                                    </span>
+                                    <span class="text-zinc-400">${ex.repsHint}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleHowTo(${idx})" id="howto-btn-${idx}" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-emerald-400 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 self-start sm:self-auto shrink-0">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>Como Fazer</span>
+                        </button>
+                    </div>
+
+                    <div id="howto-panel-${idx}" class="hidden border-t border-zinc-800 bg-zinc-950/80 p-4 sm:p-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                            <div class="sm:col-span-4 bg-zinc-900 border border-zinc-800 rounded-2xl p-3 h-32 flex items-center justify-center">
+                                ${getExerciseSVG(ex.svg)}
+                            </div>
+
+                            <div class="sm:col-span-8 space-y-2">
+                                <div class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                                    Passo a Passo para Executar Certo:
+                                </div>
+                                <ol class="space-y-1.5 text-sm text-zinc-200">
+                                    ${ex.steps.map((step, sIdx) => `
+                                        <li class="flex items-start gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+                                            <span>${step}</span>
+                                        </li>
+                                    `).join('')}
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleHowTo(index) {
+            const panel = document.getElementById(`howto-panel-${index}`);
+            const btn = document.getElementById(`howto-btn-${index}`);
+            const isHidden = panel.classList.contains('hidden');
+
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> <span>Fechar Dica</span>';
+                btn.classList.add('bg-emerald-500/20', 'border-emerald-500/40');
+            } else {
+                panel.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> <span>Como Fazer</span>';
+                btn.classList.remove('bg-emerald-500/20', 'border-emerald-500/40');
+            }
+        }
+
+        // =========================================================================
+        // 8. PLAYER AUTOMÁTICO DE TREINO (EXERCÍCIO -> BEEP -> DESCANSO 30s -> PRÓXIMO)
+        // =========================================================================
+        let playerState = {
+            active: false,
+            paused: false,
+            workout: null,
+            exIndex: 0,
+            isRest: false,
+            secondsLeft: 0,
+            intervalId: null
+        };
+
+        function startGuidedWorkout() {
+            ensureAudio();
+            const workout = getWorkoutByDayIndex(selectedDayIndex);
+            playerState = {
+                active: true,
+                paused: false,
+                workout: workout,
+                exIndex: 0,
+                isRest: false,
+                secondsLeft: workout.exercises[0].duration,
+                intervalId: null
+            };
+
+            document.getElementById('workout-player').classList.remove('hidden');
+            document.getElementById('workout-player').classList.add('flex');
+            document.getElementById('player-workout-name').textContent = workout.title;
+
+            playBeep('start');
+            renderPlayerScreen();
+            startPlayerTimer();
+        }
+
+        function startPlayerTimer() {
+            clearInterval(playerState.intervalId);
+            playerState.intervalId = setInterval(() => {
+                if (playerState.paused || !playerState.active) return;
+
+                playerState.secondsLeft -= 1;
+
+                if (playerState.secondsLeft <= 3 && playerState.secondsLeft > 0) {
+                    playBeep('tick');
+                }
+
+                if (playerState.secondsLeft <= 0) {
+                    advancePlayerPhase();
+                } else {
+                    updatePlayerClockOnly();
+                }
+            }, 1000);
+        }
+
+        function advancePlayerPhase() {
+            const totalEx = playerState.workout.exercises.length;
+
+            if (!playerState.isRest) {
+                if (playerState.exIndex >= totalEx - 1) {
+                    completeEntireWorkout();
+                    return;
+                }
+                playerState.isRest = true;
+                playerState.secondsLeft = 30;
+                playBeep('rest');
+            } else {
+                playerState.isRest = false;
+                playerState.exIndex += 1;
+                playerState.secondsLeft = playerState.workout.exercises[playerState.exIndex].duration;
+                playBeep('start');
+            }
+
+            renderPlayerScreen();
+        }
+
+        function updatePlayerClockOnly() {
+            const mins = String(Math.floor(playerState.secondsLeft / 60)).padStart(2, '0');
+            const secs = String(playerState.secondsLeft % 60).padStart(2, '0');
+            document.getElementById('player-timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function renderPlayerScreen() {
+            const totalEx = playerState.workout.exercises.length;
+            const currentEx = playerState.workout.exercises[playerState.exIndex];
+            const nextEx = playerState.workout.exercises[playerState.exIndex + 1];
+
+            const progressPct = Math.round(((playerState.exIndex + (playerState.isRest ? 0.5 : 0)) / totalEx) * 100);
+            document.getElementById('player-overall-bar').style.width = `${Math.max(8, progressPct)}%`;
+            document.getElementById('player-step-badge').textContent = `EXERCÍCIO ${playerState.exIndex + 1} / ${totalEx}`;
+
+            const banner = document.getElementById('player-mode-banner');
+            const titleEl = document.getElementById('player-ex-title');
+            const subEl = document.getElementById('player-ex-subtitle');
+            const svgBox = document.getElementById('player-illustration-box');
+            const timerBox = document.getElementById('player-timer-box');
+            const timerLabel = document.getElementById('player-timer-label');
+            const howtoBox = document.getElementById('player-howto-box');
+            const howtoText = document.getElementById('player-howto-text');
+
+            if (playerState.isRest) {
+                banner.className = 'mb-3 px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-display font-bold text-xs sm:text-sm uppercase tracking-widest';
+                banner.innerHTML = '<i class="fa-solid fa-mug-hot mr-1.5"></i> DESCANSO - RESPIRE FUNDO';
+
+                titleEl.textContent = 'Descanse 30 Segundos';
+                subEl.textContent = nextEx ? `Próximo: ${nextEx.name} (${nextEx.duration}s)` : 'Prepare-se!';
+
+                svgBox.innerHTML = nextEx ? getExerciseSVG(nextEx.svg) : '';
+                timerBox.className = 'w-full max-w-xs bg-zinc-900 border-2 border-cyan-400 rounded-3xl py-4 px-6 shadow-2xl glow-blue transition-colors duration-300';
+                timerLabel.textContent = 'DESCANSO RESTANTE';
+
+                if (nextEx) {
+                    howtoBox.classList.remove('hidden');
+                    howtoText.innerHTML = `<strong>Prepare-se para ${nextEx.name}:</strong> ${nextEx.steps[0]}`;
+                }
+            } else {
+                banner.className = 'mb-3 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-display font-bold text-xs sm:text-sm uppercase tracking-widest';
+                banner.innerHTML = '<i class="fa-solid fa-fire mr-1.5"></i> HORA DE TREINAR!';
+
+                titleEl.textContent = currentEx.name;
+                subEl.textContent = currentEx.repsHint;
+
+                svgBox.innerHTML = getExerciseSVG(currentEx.svg);
+                timerBox.className = 'w-full max-w-xs bg-zinc-900 border-2 border-emerald-500 rounded-3xl py-4 px-6 shadow-2xl glow-green transition-colors duration-300';
+                timerLabel.textContent = 'TEMPO DO EXERCÍCIO';
+
+                howtoBox.classList.remove('hidden');
+                howtoText.textContent = currentEx.steps.join(' ');
+            }
+
+            const pauseBtn = document.getElementById('player-pause-btn');
+            pauseBtn.innerHTML = playerState.paused
+                ? '<i class="fa-solid fa-play"></i> CONTINUAR'
+                : '<i class="fa-solid fa-pause"></i> PAUSAR';
+
+            updatePlayerClockOnly();
+        }
+
+        function togglePlayerPause() {
+            playerState.paused = !playerState.paused;
+            renderPlayerScreen();
+        }
+
+        function addExtraTime(seconds) {
+            playerState.secondsLeft += seconds;
+            updatePlayerClockOnly();
+            showToast(`+${seconds} segundos adicionados!`);
+        }
+
+        function skipPlayerStep() {
+            advancePlayerPhase();
+        }
+
+        function confirmExitPlayer() {
+            clearInterval(playerState.intervalId);
+            playerState.active = false;
+            document.getElementById('workout-player').classList.add('hidden');
+            document.getElementById('workout-player').classList.remove('flex');
+        }
+
+        function completeEntireWorkout() {
+            clearInterval(playerState.intervalId);
+            playerState.active = false;
+            document.getElementById('workout-player').classList.add('hidden');
+            document.getElementById('workout-player').classList.remove('flex');
+
+            playBeep('finish');
+
+            const today = getTodayStr();
+            const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+            if (appState.lastWorkoutDate !== today) {
+                if (appState.lastWorkoutDate === yesterday) {
+                    appState.streak += 1;
+                } else {
+                    appState.streak = 1;
+                }
+                appState.lastWorkoutDate = today;
+            }
+
+            if (!appState.completedDates.includes(today)) {
+                appState.completedDates.push(today);
+            }
+
+            const xpEarned = 100;
+            appState.xp += xpEarned;
+            appState.history.unshift({
+                date: new Date().toLocaleDateString('pt-BR'),
+                title: playerState.workout.title,
+                xp: xpEarned
+            });
+            if (appState.history.length > 30) appState.history.pop();
+
+            saveAppState();
+            updateTopStats();
+
+            document.getElementById('finish-streak').textContent = `${appState.streak} ${appState.streak === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('finish-xp-gained').textContent = `+${xpEarned} XP`;
+            document.getElementById('finish-modal').classList.remove('hidden');
+            document.getElementById('finish-modal').classList.add('flex');
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+            document.getElementById('finish-modal').classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 9. RENDERIZAÇÃO DA ABA 2: DIETA DO SHAPE & ÁGUA
+        // =========================================================================
+        function renderDietTab() {
+            const cupsCount = appState.dailyTracker.waterCups || 0;
+            const liters = (cupsCount * 0.25).toFixed(2);
+            document.getElementById('water-total-text').textContent = `${liters}L / 2.50L`;
+
+            const cupsGrid = document.getElementById('water-cups-grid');
+            let cupsHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const filled = i <= cupsCount;
+                cupsHTML += `
+                    <button onclick="setWaterCups(${i})"
+                        class="py-2.5 rounded-xl border flex flex-col items-center justify-center transition
+                        ${filled
+                            ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300 shadow-sm'
+                            : 'bg-zinc-950 border-zinc-800 text-zinc-600 hover:border-zinc-700'}">
+                        <i class="fa-solid fa-glass-water text-base"></i>
+                        <span class="text-[10px] font-bold mt-1">250ml</span>
+                    </button>
+                `;
+            }
+            cupsGrid.innerHTML = cupsHTML;
+
+            const checkedIds = appState.dailyTracker.mealsChecked || [];
+            document.getElementById('meals-count-badge').textContent = `${checkedIds.length} / ${DAILY_MEALS.length} concluídas`;
+
+            const mealsEl = document.getElementById('meals-list');
+            mealsEl.innerHTML = DAILY_MEALS.map(meal => {
+                const isDone = checkedIds.includes(meal.id);
+                return `
+                <div onclick="toggleMealCheck('${meal.id}')"
+                    class="cursor-pointer bg-zinc-900/95 border ${isDone ? 'border-emerald-500/60 bg-emerald-950/15' : 'border-zinc-800 hover:border-zinc-700'} rounded-2xl p-4 sm:p-5 transition">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-7 h-7 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition
+                                ${isDone ? 'bg-emerald-500 border-emerald-500 text-zinc-950' : 'border-zinc-600 text-transparent'}">
+                                <i class="fa-solid fa-check text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-bold bg-zinc-800 text-cyan-400 px-2.5 py-0.5 rounded-md">${meal.time}</span>
+                                    <h4 class="font-bold text-base ${isDone ? 'text-emerald-300 line-through' : 'text-white'}">${meal.title}</h4>
+                                </div>
+                                <p class="text-xs text-zinc-400 mt-1">${meal.goal}</p>
+
+                                <ul class="mt-3 space-y-1.5 text-sm text-zinc-200">
+                                    ${meal.options.map(opt => `
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-caret-right text-emerald-400 mt-1"></i>
+                                            <span>${opt}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function setWaterCups(cupNumber) {
+            if (appState.dailyTracker.waterCups === cupNumber) {
+                appState.dailyTracker.waterCups = cupNumber - 1;
+            } else {
+                appState.dailyTracker.waterCups = cupNumber;
+            }
+            saveAppState();
+            renderDietTab();
+            if (appState.dailyTracker.waterCups === 10) {
+                showToast('Meta de 2,5L de água batida hoje!');
+            }
+        }
+
+        function toggleMealCheck(mealId) {
+            const list = appState.dailyTracker.mealsChecked;
+            const idx = list.indexOf(mealId);
+            if (idx >= 0) {
+                list.splice(idx, 1);
+            } else {
+                list.push(mealId);
+                showToast('Refeição marcada!');
+            }
+            saveAppState();
+            renderDietTab();
+        }
+
+        // =========================================================================
+        // 10. RENDERIZAÇÃO DA ABA 3: MEU PROGRESSO
+        // =========================================================================
+        function getLevelInfo(xp) {
+            const level = Math.floor(xp / 200) + 1;
+            const currentLevelXp = xp % 200;
+            let rank = 'Iniciante';
+            if (level >= 3) rank = 'Em Evolução';
+            if (level >= 6) rank = 'Corpo Atlético';
+            if (level >= 10) rank = 'Shape Definido';
+            if (level >= 15) rank = 'Lenda Fitness';
+            return { level, currentLevelXp, needed: 200, rank };
+        }
+
+        function updateTopStats() {
+            const info = getLevelInfo(appState.xp);
+            document.getElementById('top-streak').textContent = appState.streak;
+            document.getElementById('top-level').textContent = `Nv.${info.level}`;
+        }
+
+        function renderProgressTab() {
+            const info = getLevelInfo(appState.xp);
+
+            document.getElementById('prog-streak').textContent = appState.streak;
+            document.getElementById('prog-total-workouts').textContent = appState.history.length;
+            document.getElementById('prog-level').textContent = `Nível ${info.level}`;
+            document.getElementById('prog-rank-name').textContent = info.rank;
+            document.getElementById('prog-xp').textContent = appState.xp;
+
+            const pct = Math.round((info.currentLevelXp / info.needed) * 100);
+            document.getElementById('prog-xp-bar-text').textContent = `${info.currentLevelXp} / ${info.needed} XP`;
+            document.getElementById('prog-xp-bar').style.width = `${pct}%`;
+
+            const calEl = document.getElementById('weekly-calendar');
+            const now = new Date();
+            const currentDay = now.getDay();
+            const diffToMonday = currentDay === 0 ? -6 : 1 - currentDay;
+            const monday = new Date(now);
+            monday.setDate(now.getDate() + diffToMonday);
+
+            const dayNames = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+            let calHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                const iso = d.toISOString().split('T')[0];
+                const done = appState.completedDates.includes(iso);
+                const isToday = iso === getTodayStr();
+
+                calHTML += `
+                    <div class="p-2.5 rounded-xl border text-center flex flex-col items-center justify-center
+                        ${done
+                            ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                            : isToday
+                                ? 'bg-zinc-950 border-cyan-500/50 text-white'
+                                : 'bg-zinc-950 border-zinc-800 text-zinc-500'}">
+                        <span class="text-[11px] font-bold">${dayNames[i]}</span>
+                        <div class="w-7 h-7 rounded-full mt-1.5 flex items-center justify-center text-xs font-bold
+                            ${done ? 'bg-emerald-500 text-zinc-950' : 'bg-zinc-900 text-zinc-500'}">
+                            ${done ? '<i class="fa-solid fa-check"></i>' : d.getDate()}
+                        </div>
+                    </div>
+                `;
+            }
+            calEl.innerHTML = calHTML;
+
+            const histEl = document.getElementById('workout-history-list');
+            if (appState.history.length === 0) {
+                histEl.innerHTML = `<p class="text-sm text-zinc-500 py-3">Você ainda não concluiu nenhum treino. Vá na aba <strong>Treino</strong> e comece hoje!</p>`;
+            } else {
+                histEl.innerHTML = appState.history.map(h => `
+                    <div class="flex items-center justify-between bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 rounded-xl text-sm">
+                        <div>
+                            <div class="font-semibold text-white">${h.title}</div>
+                            <div class="text-xs text-zinc-500">${h.date}</div>
+                        </div>
+                        <span class="font-display font-bold text-xs text-emerald-400">+${h.xp} XP</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function askResetData() {
+            const area = document.getElementById('reset-confirm-area');
+            area.innerHTML = `
+                <div class="mb-3 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-rose-200">Tem certeza que deseja zerar seu progresso?</span>
+                    <div class="flex gap-2 shrink-0">
+                        <button onclick="executeResetData()" class="px-3 py-1.5 bg-rose-600 text-white font-bold rounded-lg">Zerar</button>
+                        <button onclick="document.getElementById('reset-confirm-area').innerHTML=''" class="px-3 py-1.5 bg-zinc-800 text-zinc-300 rounded-lg">Cancelar</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function executeResetData() {
+            const preservedReviews = appState.reviews || [];
+            localStorage.removeItem(STORAGE_KEY);
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            appState.reviews = preservedReviews;
+            saveAppState();
+            document.getElementById('reset-confirm-area').innerHTML = '';
+            updateTopStats();
+            updateWakeLockUI();
+            renderProgressTab();
+            renderDietTab();
+            renderVipTab();
+            renderReviews();
+            showToast('Progresso zerado!');
+        }
+
+        // =========================================================================
+        // 11. ABA 4: PLANO VIP (EM BREVE) - LISTA DE ESPERA
+        // =========================================================================
+        function renderVipTab() {
+            const btn = document.getElementById('vip-waitlist-btn');
+            const status = document.getElementById('vip-waitlist-status');
+            if (!btn || !status) return;
+
+            if (appState.vipWaitlist) {
+                btn.className = 'px-6 py-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-display font-black text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0';
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>VOCÊ ESTÁ NA LISTA VIP!</span>';
+                status.innerHTML = '<strong class="text-emerald-400">Notificação ativada!</strong> Você será um dos primeiros a testar o D7 Treinos VIP.';
+            } else {
+                btn.className = 'px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg transition transform active:scale-95 flex items-center justify-center gap-2 shrink-0';
+                btn.innerHTML = '<i class="fa-solid fa-bell"></i> <span>AVISAR QUANDO LANÇAR</span>';
+                status.textContent = 'Garanta acesso antecipado assim que o Plano VIP for liberado!';
+            }
+        }
+
+        function toggleVipWaitlist() {
+            appState.vipWaitlist = !appState.vipWaitlist;
+            saveAppState();
+            renderVipTab();
+            if (appState.vipWaitlist) {
+                showToast('Você entrou na lista de espera do Plano VIP!');
+            } else {
+                showToast('Notificação do Plano VIP desativada.');
+            }
+        }
+
+        // =========================================================================
+        // 12. MANTER TELA LIGADA (WAKE LOCK API)
+        // =========================================================================
+        let wakeLockSentinel = null;
+
+        async function requestWakeLock() {
+            try {
+                if ('wakeLock' in navigator) {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                }
+            } catch (err) {
+                console.warn('Wake Lock não pôde ser ativado:', err);
+            }
+        }
+
+        async function releaseWakeLock() {
+            try {
+                if (wakeLockSentinel !== null) {
+                    await wakeLockSentinel.release();
+                    wakeLockSentinel = null;
+                }
+            } catch (err) {
+                console.warn('Erro ao liberar Wake Lock:', err);
+            }
+        }
+
+        function updateWakeLockUI() {
+            const btn = document.getElementById('wakelock-btn');
+            const icon = document.getElementById('wakelock-icon');
+            const text = document.getElementById('wakelock-text');
+            if (!btn) return;
+
+            if (appState.keepScreenAwake) {
+                btn.className = 'flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-500/60 px-2.5 sm:px-3 py-1.5 rounded-xl text-emerald-300 transition shadow-sm';
+                icon.className = 'fa-solid fa-lock text-emerald-400';
+                text.textContent = 'Tela Ligada';
+            } else {
+                btn.className = 'flex items-center gap-1.5 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 px-2.5 sm:px-3 py-1.5 rounded-xl text-zinc-400 transition';
+                icon.className = 'fa-solid fa-mobile-screen';
+                text.textContent = 'Desligar Tela';
+            }
+        }
+
+        async function toggleScreenWakeLock() {
+            appState.keepScreenAwake = !appState.keepScreenAwake;
+            saveAppState();
+            updateWakeLockUI();
+
+            if (appState.keepScreenAwake) {
+                await requestWakeLock();
+                showToast('Tela bloqueada para NÃO desligar até você desativar!');
+            } else {
+                await releaseWakeLock();
+                showToast('Bloqueio de tela desativado. A tela apagará normalmente.');
+            }
+        }
+
+        document.addEventListener('visibilitychange', async () => {
+            if (document.visibilityState === 'visible' && appState.keepScreenAwake) {
+                await requestWakeLock();
+            }
+        });
+
+        // =========================================================================
+        // 13. SISTEMA DE AVALIAÇÕES (1 A 5 ESTRELAS) E COMENTÁRIOS
+        // =========================================================================
+        let currentSelectedStars = 5;
+
+        function setReviewStars(starCount) {
+            currentSelectedStars = starCount;
+            const buttons = document.querySelectorAll('#star-rating-picker .star-btn');
+            buttons.forEach(btn => {
+                const val = Number(btn.getAttribute('data-star'));
+                if (val <= starCount) {
+                    btn.classList.remove('text-zinc-600');
+                    btn.classList.add('text-amber-400');
+                } else {
+                    btn.classList.remove('text-amber-400');
+                    btn.classList.add('text-zinc-600');
+                }
+            });
+            document.getElementById('selected-stars-label').textContent = `${starCount} ${starCount === 1 ? 'estrela' : 'estrelas'}`;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+            });
+        }
+
+        function renderReviews() {
+            const listEl = document.getElementById('reviews-list');
+            const avgEl = document.getElementById('reviews-avg-score');
+            const countEl = document.getElementById('reviews-total-count');
+            if (!listEl) return;
+
+            const reviews = appState.reviews || [];
+            const total = reviews.length;
+            const avg = total > 0
+                ? (reviews.reduce((sum, r) => sum + r.stars, 0) / total).toFixed(1)
+                : '0.0';
+
+            avgEl.textContent = avg;
+            countEl.textContent = `(${total} ${total === 1 ? 'avaliação' : 'avaliações'})`;
+
+            if (total === 0) {
+                listEl.innerHTML = `<p class="text-sm text-zinc-500 py-3 text-center">Nenhuma avaliação enviada ainda. Seja o primeiro a avaliar!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = reviews.map(rev => {
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += `<i class="fa-solid fa-star text-xs ${i <= rev.stars ? 'text-amber-400' : 'text-zinc-700'}"></i>`;
+                }
+
+                return `
+                <div class="bg-zinc-950/90 border border-zinc-800/90 rounded-2xl p-4">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-xs flex items-center justify-center uppercase">
+                                ${escapeHTML(rev.author.charAt(0))}
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm text-white">${escapeHTML(rev.author)}</div>
+                                <div class="flex items-center gap-1">${starsHTML}</div>
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-zinc-500">${escapeHTML(rev.date)}</span>
+                    </div>
+                    <p class="text-sm text-zinc-300 mt-2 leading-relaxed">${escapeHTML(rev.comment)}</p>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function submitUserReview(event) {
+            event.preventDefault();
+            const authorInput = document.getElementById('review-author');
+            const commentInput = document.getElementById('review-comment');
+
+            const author = authorInput.value.trim();
+            const comment = commentInput.value.trim();
+            if (!author || !comment) return;
+
+            appState.reviews.unshift({
+                id: 'rev_' + Date.now(),
+                author: author,
+                stars: currentSelectedStars,
+                comment: comment,
+                date: new Date().toLocaleDateString('pt-BR')
+            });
+
+            saveAppState();
+            renderReviews();
+
+            authorInput.value = '';
+            commentInput.value = '';
+            setReviewStars(5);
+            showToast('Avaliação publicada com sucesso!');
+        }
+
+        // =========================================================================
+        // 14. NOTIFICAÇÃO TOAST
+        // =========================================================================
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'bg-zinc-900 border border-emerald-500/60 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 mb-2';
+            el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i> <span>${msg}</span>`;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2600);
+        }
+
+        // =========================================================================
+        // INICIALIZAÇÃO DO APP
+        // =========================================================================
+        window.onload = async function() {
+            updateTopStats();
+            updateWakeLockUI();
+            if (appState.keepScreenAwake) {
+                await requestWakeLock();
+            }
+            renderDaySelector();
+            renderWorkoutExercises();
+            renderDietTab();
+            renderVipTab();
+            renderReviews();
+        };
+    </script>
+</body>
+</html>
